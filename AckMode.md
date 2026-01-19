@@ -86,8 +86,4 @@
       ```
 
     - If the consumer crashes before sending ACK, the message is requeued and received again when the consumer restarts.
-
-> **Suggestion:**  
-> Add a diagram illustrating the message flow and ACK/NACK behavior, and a screenshot of the consumer output in the terminal.
-
 ---
