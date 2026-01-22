@@ -68,6 +68,18 @@ Reference: [Setup RabbitMQ Exchange Federation Blog](https://jee-appy.blogspot.c
 
     ![Federation Upstream](./imgs/federation_upstream.png)
 
+    ### Federation Ack Modes
+
+    When configuring federation, you can choose how acknowledgments (Acks) are handled between the upstream and downstream exchanges. The Ack mode impacts both reliability and performance.
+
+    - **On Confirm:** The upstream waits for confirmation from the downstream before acknowledging the message. This is safest but may reduce throughput.
+    - **On Publish:** The upstream acknowledges as soon as the message is published, without waiting for confirmation. This balances reliability and speed.
+    - **No Ack:** The upstream does not wait for any acknowledgment, maximizing performance but risking message loss if the downstream is unavailable.
+
+    **Recommendation:**  
+    - Since the message gets replicated, i do not think we need `On Confirm` mode but we can still go with it since it is the safest option.
+    - However, if performance is a concern and occasional message loss is acceptable, consider using `No Ack`.
+
 2. **Create a federation policy in the Destination broker:**
     - Go to **Admin** > **Policies**.
     - Create a new policy:
@@ -102,10 +114,5 @@ If the message appears in the destination broker's queue, federation is working 
   - Setting a TTL (time-to-live) for messages in the destination broker.
 - Federation is one-way: messages sent to the destination broker are not replicated back to the source.
 - Messages published to the destination broker via federation will have a header `x-federation-upstream` indicating their origin.
-
-
-
-## Checking Broker Status
-
-- To monitor the status of your broker, refer to the [`status.py`](./status.py) script.  
-- You can adjust the frequency of health checks by modifying the `CHECK_INTERVAL_SECONDS` variable in the script.
+- Message publish to the queue is _not replicated_, only messages published to the exchange are replicated to the downstream exchange.
+- Messages already present in the source exchange before federation setup will _not be replicated_ to the destination exchange. Only new messages published after federation is configured will be replicated.  
