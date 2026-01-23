@@ -59,7 +59,7 @@
 
 1. **Set up a test consumer:**
     - Launch an EC2 instance.
-    - Run the [`10s_test.py`](./10s_test.py) script to test ACK modes.
+    - Run the [`10s_test.py`](./Codes/10s_test.py) script to test ACK modes.
 
     - The script:
       - Waits 10 seconds before sending ACK.

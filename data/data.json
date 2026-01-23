@@ -1,0 +1,165 @@
+{
+  "rabbit_version": "4.2.0",
+  "rabbitmq_version": "4.2.0",
+  "product_name": "RabbitMQ",
+  "product_version": "4.2.0",
+  "rabbitmq_definition_format": "cluster",
+  "original_cluster_name": "tharun-upstream-broker",
+  "explanation": "Definitions of cluster 'tharun-upstream-broker'",
+  "users": [
+    {
+      "name": "admin",
+      "password_hash": "TLucYUpn6Ycj4XisYGQ9o9fzsWEtsQ5o0TFMjtVNZZ5HF2tp",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": [
+        "administrator"
+      ],
+      "limits": {}
+    },
+    {
+      "name": "feduser",
+      "password_hash": "YFSWNfHmXFtv++brCfcC41tyavj5cGq1pAoRrCua8lrpQkZn",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": [],
+      "limits": {}
+    },
+    {
+      "name": "monitoring-AWS-OWNED-DO-NOT-DELETE",
+      "password_hash": "kDbec0VryQYml2lVtynnGaclejkLp2O1l20wzx8DiPL6bS+f",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": [
+        "monitoring",
+        "protected"
+      ],
+      "limits": {}
+    }
+  ],
+  "vhosts": [
+    {
+      "name": "test-vhost",
+      "description": "",
+      "metadata": {
+        "description": "",
+        "tags": [],
+        "default_queue_type": "classic"
+      },
+      "tags": []
+    },
+    {
+      "name": "/",
+      "description": "Default virtual host",
+      "metadata": {
+        "description": "Default virtual host",
+        "tags": [],
+        "default_queue_type": "quorum"
+      },
+      "tags": []
+    }
+  ],
+  "permissions": [
+    {
+      "user": "admin",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    },
+    {
+      "user": "monitoring-AWS-OWNED-DO-NOT-DELETE",
+      "vhost": "/",
+      "configure": "",
+      "write": "",
+      "read": ".*"
+    },
+    {
+      "user": "admin",
+      "vhost": "test-vhost",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    },
+    {
+      "user": "feduser",
+      "vhost": "test-vhost",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    },
+    {
+      "user": "monitoring-AWS-OWNED-DO-NOT-DELETE",
+      "vhost": "test-vhost",
+      "configure": "",
+      "write": "",
+      "read": ".*"
+    }
+  ],
+  "topic_permissions": [],
+  "parameters": [
+    {
+      "value": {
+        "pattern": ".*",
+        "definition": {
+          "queue-version": 2
+        },
+        "priority": 0,
+        "apply-to": "classic_queues"
+      },
+      "vhost": "/",
+      "component": "operator_policy",
+      "name": "default_operator_policy_AWS_managed"
+    },
+    {
+      "value": {
+        "pattern": ".*",
+        "definition": {
+          "queue-version": 2
+        },
+        "priority": 0,
+        "apply-to": "classic_queues"
+      },
+      "vhost": "test-vhost",
+      "component": "operator_policy",
+      "name": "default_operator_policy_AWS_managed"
+    }
+  ],
+  "global_parameters": [
+    {
+      "name": "cluster_name",
+      "value": "tharun-upstream-broker"
+    },
+    {
+      "name": "cluster_tags",
+      "value": []
+    },
+    {
+      "name": "internal_cluster_id",
+      "value": "rabbitmq-cluster-id-xsRPdD3-fI_q_ugyD032tg"
+    }
+  ],
+  "policies": [
+    {
+      "vhost": "/",
+      "name": "AWS-DEFAULT-CLASSIC-QUEUES-POLICY-SINGLE-INSTANCE",
+      "pattern": ".*",
+      "apply-to": "classic_queues",
+      "definition": {
+        "max-length": 500000,
+        "queue-mode": "lazy"
+      },
+      "priority": 0
+    }
+  ],
+  "queues": [],
+  "exchanges": [
+    {
+      "name": "federated-exchange",
+      "vhost": "test-vhost",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "bindings": []
+}
